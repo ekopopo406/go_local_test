@@ -1,0 +1,17 @@
+# 字段验证错误
+required: "{0}为必填字段"
+min: "{0}长度或值必须大于等于{1}"
+max: "{0}长度或值必须小于等于{1}"
+email: "{0}必须是有效的邮箱地址"
+eqfield: "{0}必须等于{1}"
+gte: "{0}必须大于或等于{1}"
+lte: "{0}必须小于或等于{1}"
+
+welcome: "欢迎来到我的应用"
+user_not_found: "用户ID %d 不存在"
+user_created: "用户创建成功"
+server_error: "服务器内部错误"
+param_error: "参数错误: %s"
+success: "成功 %s"
+login_failed: "登录失败，请检查用户名,密码"
+refresh_token_failed: "登录凭据已过期，请重新登录"

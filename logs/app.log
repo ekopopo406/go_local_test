@@ -1,0 +1,120 @@
+
+2026/02/25 04:02:26 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.000ms] [rows:-] SELECT DATABASE()
+
+2026/02/25 04:02:26 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.747ms] [rows:1] SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'ginchat%' ORDER BY SCHEMA_NAME='ginchat' DESC,SCHEMA_NAME limit 1
+
+2026/02/25 04:02:26 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.510ms] [rows:-] SELECT count(*) FROM information_schema.tables WHERE table_schema = 'ginchat' AND table_name = 'user_basic' AND table_type = 'BASE TABLE'
+
+2026/02/25 04:02:26 
+[0.000ms] [rows:-] SELECT DATABASE()
+
+2026/02/25 04:02:26 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.000ms] [rows:1] SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'ginchat%' ORDER BY SCHEMA_NAME='ginchat' DESC,SCHEMA_NAME limit 1
+
+2026/02/25 04:02:26 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.000ms] [rows:-] SELECT * FROM `user_basic` LIMIT 1
+
+2026/02/25 04:02:26 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.648ms] [rows:-] SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'ginchat' AND table_name = 'user_basic' ORDER BY ORDINAL_POSITION
+
+2026/02/25 04:02:26 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.000ms] [rows:-] SELECT DATABASE()
+
+2026/02/25 04:02:26 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.964ms] [rows:1] SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'ginchat%' ORDER BY SCHEMA_NAME='ginchat' DESC,SCHEMA_NAME limit 1
+
+2026/02/25 04:02:26 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[1.472ms] [rows:-] SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'ginchat' AND table_name = 'user_basic' AND index_name = 'idx_user_basic_deleted_at'
+
+2026/02/25 04:02:26 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:25
+[4.609ms] [rows:1] INSERT INTO `user_basic` (`created_at`,`updated_at`,`deleted_at`,`name`,`password`,`phone`,`email`,`client_ip`,`identity_id`,`client_port`,`login_time`,`heart_beat_time`,`logout_time`,`is_logout`,`device_info`) VALUES ('2026-02-25 04:02:26.069','2026-02-25 04:02:26.069',NULL,'EKo3','','','','','','',NULL,NULL,NULL,false,'')
+
+2026/02/25 04:02:37 H:/GoWorkspace/go_web_test/repositories/UserRepository.go:58
+[0.000ms] [rows:1] SELECT count(*) FROM `user_basic` WHERE `user_basic`.`deleted_at` IS NULL
+
+2026/02/25 04:02:37 H:/GoWorkspace/go_web_test/repositories/UserRepository.go:61
+[0.000ms] [rows:10] SELECT * FROM `user_basic` WHERE `user_basic`.`deleted_at` IS NULL LIMIT 10
+
+2026/02/25 04:02:47 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.000ms] [rows:-] SELECT DATABASE()
+
+2026/02/25 04:02:47 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[1.054ms] [rows:1] SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'ginchat%' ORDER BY SCHEMA_NAME='ginchat' DESC,SCHEMA_NAME limit 1
+
+2026/02/25 04:02:47 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.506ms] [rows:-] SELECT count(*) FROM information_schema.tables WHERE table_schema = 'ginchat' AND table_name = 'user_basic' AND table_type = 'BASE TABLE'
+
+2026/02/25 04:02:47 
+[0.000ms] [rows:-] SELECT DATABASE()
+
+2026/02/25 04:02:47 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.000ms] [rows:1] SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'ginchat%' ORDER BY SCHEMA_NAME='ginchat' DESC,SCHEMA_NAME limit 1
+
+2026/02/25 04:02:47 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.521ms] [rows:-] SELECT * FROM `user_basic` LIMIT 1
+
+2026/02/25 04:02:47 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.505ms] [rows:-] SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'ginchat' AND table_name = 'user_basic' ORDER BY ORDINAL_POSITION
+
+2026/02/25 04:02:47 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.000ms] [rows:-] SELECT DATABASE()
+
+2026/02/25 04:02:47 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.000ms] [rows:1] SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'ginchat%' ORDER BY SCHEMA_NAME='ginchat' DESC,SCHEMA_NAME limit 1
+
+2026/02/25 04:02:47 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.016ms] [rows:-] SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'ginchat' AND table_name = 'user_basic' AND index_name = 'idx_user_basic_deleted_at'
+
+2026/02/25 04:02:47 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:25
+[12.538ms] [rows:1] INSERT INTO `user_basic` (`created_at`,`updated_at`,`deleted_at`,`name`,`password`,`phone`,`email`,`client_ip`,`identity_id`,`client_port`,`login_time`,`heart_beat_time`,`logout_time`,`is_logout`,`device_info`) VALUES ('2026-02-25 04:02:47.677','2026-02-25 04:02:47.677',NULL,'EKo3','','','','','','',NULL,NULL,NULL,false,'')
+
+2026/02/25 04:02:52 H:/GoWorkspace/go_web_test/repositories/UserRepository.go:58
+[0.752ms] [rows:1] SELECT count(*) FROM `user_basic` WHERE `user_basic`.`deleted_at` IS NULL
+
+2026/02/25 04:02:52 H:/GoWorkspace/go_web_test/repositories/UserRepository.go:61
+[0.000ms] [rows:10] SELECT * FROM `user_basic` WHERE `user_basic`.`deleted_at` IS NULL LIMIT 10
+
+2026/02/25 04:03:40 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.000ms] [rows:-] SELECT DATABASE()
+
+2026/02/25 04:03:40 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[1.158ms] [rows:1] SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'ginchat%' ORDER BY SCHEMA_NAME='ginchat' DESC,SCHEMA_NAME limit 1
+
+2026/02/25 04:03:40 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.506ms] [rows:-] SELECT count(*) FROM information_schema.tables WHERE table_schema = 'ginchat' AND table_name = 'user_basic' AND table_type = 'BASE TABLE'
+
+2026/02/25 04:03:40 
+[0.000ms] [rows:-] SELECT DATABASE()
+
+2026/02/25 04:03:40 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.000ms] [rows:1] SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'ginchat%' ORDER BY SCHEMA_NAME='ginchat' DESC,SCHEMA_NAME limit 1
+
+2026/02/25 04:03:40 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.524ms] [rows:-] SELECT * FROM `user_basic` LIMIT 1
+
+2026/02/25 04:03:40 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.504ms] [rows:-] SELECT column_name, column_default, is_nullable = 'YES', data_type, character_maximum_length, column_type, column_key, extra, column_comment, numeric_precision, numeric_scale , datetime_precision FROM information_schema.columns WHERE table_schema = 'ginchat' AND table_name = 'user_basic' ORDER BY ORDINAL_POSITION
+
+2026/02/25 04:03:40 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.000ms] [rows:-] SELECT DATABASE()
+
+2026/02/25 04:03:40 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.000ms] [rows:1] SELECT SCHEMA_NAME from Information_schema.SCHEMATA where SCHEMA_NAME LIKE 'ginchat%' ORDER BY SCHEMA_NAME='ginchat' DESC,SCHEMA_NAME limit 1
+
+2026/02/25 04:03:40 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:22
+[0.705ms] [rows:-] SELECT count(*) FROM information_schema.statistics WHERE table_schema = 'ginchat' AND table_name = 'user_basic' AND index_name = 'idx_user_basic_deleted_at'
+
+2026/02/25 04:03:40 H:/GoWorkspace/go_web_test/initConfig/DBConnect.go:25
+[13.619ms] [rows:1] INSERT INTO `user_basic` (`created_at`,`updated_at`,`deleted_at`,`name`,`password`,`phone`,`email`,`client_ip`,`identity_id`,`client_port`,`login_time`,`heart_beat_time`,`logout_time`,`is_logout`,`device_info`) VALUES ('2026-02-25 04:03:40.037','2026-02-25 04:03:40.037',NULL,'EKo3','','','','','','',NULL,NULL,NULL,false,'')
+
+2026/02/25 08:18:58 H:/GoWorkspace/go_web_test/repositories/UserRepository.go:29
+[1.797ms] [rows:1] SELECT * FROM `user_basic` WHERE `user_basic`.`id` = 1 AND `user_basic`.`deleted_at` IS NULL ORDER BY `user_basic`.`id` LIMIT 1
+
+2026/02/25 08:19:06 H:/GoWorkspace/go_web_test/repositories/UserRepository.go:29
+[0.653ms] [rows:0] SELECT * FROM `user_basic` WHERE `user_basic`.`id` = 18446744073709551605 AND `user_basic`.`deleted_at` IS NULL ORDER BY `user_basic`.`id` LIMIT 1
+
+2026/02/25 08:19:09 H:/GoWorkspace/go_web_test/repositories/UserRepository.go:29
+[0.601ms] [rows:1] SELECT * FROM `user_basic` WHERE `user_basic`.`id` = 1 AND `user_basic`.`deleted_at` IS NULL ORDER BY `user_basic`.`id` LIMIT 1
