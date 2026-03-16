@@ -8,15 +8,17 @@ import (
 	"go_web_test/i18n"
 	"go_web_test/middlewares"
 	"go_web_test/services"
+	"go_web_test/validator"
 	"net/http"
 )
 
 type AuthController struct {
-	authservice *services.AuthService
+	authservice   services.AuthServices
+	commonService services.CommonServices
 }
 
-func NewAuthController(authservice *services.AuthService) *AuthController {
-	return &AuthController{authservice: authservice}
+func NewAuthController(authservice services.AuthServices, commonService services.CommonServices) *AuthController {
+	return &AuthController{authservice: authservice, commonService: commonService}
 }
 
 type loginUserInput struct {
@@ -99,6 +101,29 @@ func (a *AuthController) Logout() http.HandlerFunc {
 		a.authservice.Logout(ctx, claims)
 		respondMsg = i18n.T(lang, "success", "123123")
 		middlewares.RespondWithJSON(w, http.StatusOK, respondMsg, respondMsg)
+	}
+
+}
+
+func (a *AuthController) SendPhoneCode(v *validator.Validator) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		lang := r.URL.Query().Get("lang")
+
+		var respondMsg string
+		var input services.SendPhoneCodeInput
+		ctx := r.Context()
+		// 解析并验证
+		if err := v.ParseAndValidate(r, &input, lang); err != nil {
+			// 格式化验证错误
+			errors := v.FormatValidationErrors(err, lang)
+			middlewares.RespondWithJSON(w, http.StatusBadRequest, errors, "")
+			return
+		}
+
+		defer r.Body.Close() // 重要：记得关闭 Body
+		var data = a.commonService.SendPhoneCode(ctx, input)
+		respondMsg = i18n.T(lang, "success")
+		middlewares.RespondWithJSON(w, http.StatusOK, respondMsg, data)
 	}
 
 }

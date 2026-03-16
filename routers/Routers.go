@@ -18,7 +18,7 @@ func SetupRouter(c *container.Container) *mux.Router {
 	router.Use(middlewares.Logging)
 	router.Use(middlewares.Recover)
 	router.Use(middlewares.LanguageMiddleware)
-	// 2. 创建验证器
+	// 创建验证器
 	v := validator.NewValidator()
 	// 静态文件
 	router.PathPrefix("/static/").Handler(
@@ -29,15 +29,18 @@ func SetupRouter(c *container.Container) *mux.Router {
 	api.HandleFunc("/auth/login", c.AuthController.Login()).Methods("POST")
 	api.HandleFunc("/auth/refresh", c.AuthController.Refresh()).Methods("POST")
 	api.HandleFunc("/auth/logout", c.AuthController.Logout()).Methods("POST")
-	api.HandleFunc("/auth/sendSome", c.UserController.SendMsg).Methods("POST")
+	api.HandleFunc("/common/sendPhoneCode", c.AuthController.SendPhoneCode(v)).Methods("POST")
+	api.HandleFunc("/creatUser", c.UserController.CreateUser(v)).Methods("POST")
+	api.HandleFunc("/common/getUserList2", c.UserController.GetAllUserByPage2(v)).Methods("GET")
 	// 用户路由
 	userRouter := api.PathPrefix("/users").Subrouter()
+
 	jwtConfig := &initconfig.JwtConfig{}
-	userRouter.Use(middlewares.JwtMiddleware(jwtConfig.AccessSecret, c.RedisStore))
+
+	userRouter.Use(middlewares.JwtMiddleware(jwtConfig.AccessSecret, c.RedisService))
 	userRouter.HandleFunc("/getUserList", c.UserController.GetAllUserByPage).Methods("GET")
 
 	userRouter.HandleFunc("/getUserList2", c.UserController.GetAllUserByPage2(v)).Methods("GET")
-	//userRouter.HandleFunc("", controllers.CreateUser).Methods("POST")
 	userRouter.HandleFunc("/{id}", c.UserController.GetUser).Methods("GET")
 	userRouter.HandleFunc("/{id}", controllers.UpdateUser).Methods("PUT")
 	userRouter.HandleFunc("/{id}", controllers.DeleteUser).Methods("DELETE")

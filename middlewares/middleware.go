@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"go_web_test/auth"
+	"go_web_test/services"
 	"log"
 	"net/http"
 	"strings"
@@ -53,7 +54,7 @@ const UserIDKey contextKey = "userID"
 const ClaimsKey contextKey = "claims"
 
 // Middleware 创建一个 HTTP 中间件，验证 JWT 并检查 Redis 黑名单
-func JwtMiddleware(accessSecret string, redisStore *auth.RedisStore) func(http.Handler) http.Handler {
+func JwtMiddleware(accessSecret string, redisService services.RedisServices) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			// 1. 从 Header 提取 Token
@@ -78,7 +79,7 @@ func JwtMiddleware(accessSecret string, redisStore *auth.RedisStore) func(http.H
 			}
 
 			// 3. 检查 Redis 黑名单
-			blacklisted, err := redisStore.IsBlacklisted(r.Context(), claims.ID)
+			blacklisted, err := redisService.IsBlacklisted(r.Context(), claims.ID)
 			if err != nil {
 				http.Error(w, `{"error":"server error"}`, http.StatusInternalServerError)
 				return
@@ -117,4 +118,10 @@ func RespondWithJSON(w http.ResponseWriter, code int, message string, payload in
 
 	var res = &commonResponse{message, code, payload}
 	json.NewEncoder(w).Encode(res)
+}
+
+func ShouldBindJSON(r *http.Request, obj interface{}) error {
+	// Gin 内部也是这么做的
+	decoder := json.NewDecoder(r.Body)
+	return decoder.Decode(obj)
 }

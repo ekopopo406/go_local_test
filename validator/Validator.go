@@ -45,11 +45,8 @@ func (v *Validator) ValidateStruct(obj interface{}) error {
 
 // FormatValidationErrors 格式化验证错误（使用i18n）
 func (v *Validator) FormatValidationErrors(err error, lang string) string {
-	//result := make(map[string]string)
+	result := make(map[string]string)
 	var msg string
-	// if err == nil {
-	// 	return result
-	// }
 
 	// 类型断言为validator.ValidationErrors
 	validationErrors, ok := err.(validator.ValidationErrors)
@@ -72,7 +69,7 @@ func (v *Validator) FormatValidationErrors(err error, lang string) string {
 		} else {
 			msg = i18n.GetValidationMessage(lang, e.Tag(), fieldName)
 		}
-		///result[field] = msg
+		result[field] = msg
 	}
 
 	return msg

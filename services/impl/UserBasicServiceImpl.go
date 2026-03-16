@@ -1,48 +1,41 @@
-package services
+package impl
 
 import (
 	"context"
 	"errors"
-	"go_web_test/kafkawares"
 	"go_web_test/models"
 	"go_web_test/repositories"
+	"go_web_test/services"
 
 	"golang.org/x/crypto/bcrypt"
 )
 
 // UserService 业务逻辑层
-type UserService struct {
-	userRepo *repositories.UserRepository
-	producer *kafkawares.Producer
+type UserServiceImpl struct {
+	userRepo     *repositories.UserRepository
+	kafkaService services.KafkaServices
 }
 
 // NewUserService 构造函数
-func NewUserService(userRepo *repositories.UserRepository, producer *kafkawares.Producer) *UserService {
-	return &UserService{userRepo: userRepo, producer: producer}
+func NewUserServiceImpl(userRepo *repositories.UserRepository, kafkaService services.KafkaServices) services.UserServices {
+	return &UserServiceImpl{userRepo: userRepo, kafkaService: kafkaService}
 }
 
-// CreateUserInput 创建用户的输入参数
-type CreateUserInput struct {
-	Name     string
-	Email    string
-	Password string
-}
-
-func (s *UserService) SendSomethings(ctx context.Context, topic string, key []byte, value CreateUserInput) {
-	s.producer.Publish(ctx, topic, key, value)
+func (s *UserServiceImpl) SendSomethings(ctx context.Context, topic string, key []byte, value models.CreateUserInput) {
+	s.kafkaService.Publish(ctx, topic, key, value)
 }
 
 // CreateUser 创建用户的业务逻辑
-func (s *UserService) CreateUser(input CreateUserInput) (*models.UserBasic, error) {
+func (s *UserServiceImpl) CreateUser(input *models.CreateUserInput) (*models.UserBasic, error) {
 	// 1. 验证输入
 	if input.Name == "" {
 		return nil, errors.New("用户名不能为空")
 	}
 
-	// 2. 检查邮箱是否已存在
-	existingUser, _ := s.userRepo.FindByEmail(input.Email)
+	// 2. 检查电话是否已存在
+	existingUser, _ := s.userRepo.FindByPhone(input.PhoneNumber)
 	if existingUser != nil {
-		return nil, errors.New("邮箱已被注册")
+		return nil, errors.New("DUPLIC_PHONE")
 	}
 
 	// 3. 加密密码
@@ -54,7 +47,7 @@ func (s *UserService) CreateUser(input CreateUserInput) (*models.UserBasic, erro
 	// 4. 创建用户对象
 	user := &models.UserBasic{
 		Name:     input.Name,
-		Email:    input.Email,
+		Phone:    input.PhoneNumber,
 		Password: string(hashedPassword),
 	}
 
@@ -71,7 +64,7 @@ type UpdateUserInput struct {
 }
 
 // UpdateUser 更新用户信息
-func (s *UserService) UpdateUser(input UpdateUserInput) (*models.UserBasic, error) {
+func (s *UserServiceImpl) UpdateUser(input *models.UpdateUserInput) (*models.UserBasic, error) {
 	// 1. 查找用户
 	user, err := s.userRepo.FindByID(input.ID)
 	if err != nil || user == nil {
@@ -88,13 +81,7 @@ func (s *UserService) UpdateUser(input UpdateUserInput) (*models.UserBasic, erro
 	return user, err
 }
 
-type SearchUserInput struct {
-	Page     int    `json:"page" validate:"required,min=1,max=50"`
-	PageSize int    `json:"pageSize" validate:"required,min=1,max=50"`
-	Name     string `json:"name"`
-}
-
-func (s *UserService) SearchUser(input SearchUserInput) ([]models.UserBasic, int64, error) {
+func (s *UserServiceImpl) SearchUser(input *models.SearchUserInput) ([]models.UserBasic, int64, error) {
 
 	// 1. 查找用户
 	users, total, err := s.userRepo.List(input.Page, input.PageSize)
@@ -105,7 +92,7 @@ func (s *UserService) SearchUser(input SearchUserInput) ([]models.UserBasic, int
 	return users, total, err
 }
 
-func (s *UserService) GetUserByID(id uint) (*models.UserBasic, error) {
+func (s *UserServiceImpl) GetUserByID(id uint) (*models.UserBasic, error) {
 
 	// 1. 查找用户
 	user, err := s.userRepo.FindByID(id)

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"go_web_test/i18n"
 	"go_web_test/middlewares"
+	"go_web_test/models"
 	"go_web_test/services"
 	"go_web_test/validator"
 	"net/http"
@@ -14,35 +15,49 @@ import (
 )
 
 type UserController struct {
-	userService *services.UserService
+	userService  services.UserServices
+	redisService services.RedisServices
 }
 
-func NewUserController(userService *services.UserService) *UserController {
-	return &UserController{userService: userService}
-}
-
-func ShouldBindJSON(r *http.Request, obj interface{}) error {
-	// Gin 内部也是这么做的
-	decoder := json.NewDecoder(r.Body)
-	return decoder.Decode(obj)
+func NewUserController(userService services.UserServices, redisService services.RedisServices) *UserController {
+	return &UserController{userService: userService, redisService: redisService}
 }
 
 func (c *UserController) SendMsg(w http.ResponseWriter, r *http.Request) {
 
 	ctx2 := context.Background()
-	user := services.CreateUserInput{
-		Name:     "123",
-		Email:    "123",
-		Password: "123",
+	user := models.CreateUserInput{
+		Name:        "123",
+		PhoneNumber: "123",
+		Password:    "123",
 	}
 
 	c.userService.SendSomethings(ctx2, "test", nil, user)
 }
 
+func (c *UserController) CreateUser(v *validator.Validator) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		lang := r.URL.Query().Get("lang")
+		req := &models.CreateUserInput{}
+		// 解析并验证
+		if err := v.ParseAndValidate(r, req, lang); err != nil {
+			// 格式化验证错误
+			errors := v.FormatValidationErrors(err, lang)
+			middlewares.RespondWithJSON(w, http.StatusBadRequest, errors, "")
+			return
+		}
+		// 验证Redis随机码
+
+		c.redisService.Get(r.Context(), "PHONE:"+req.RandCode)
+		var user, _ = c.userService.CreateUser(req)
+		respondMsg := i18n.T(lang, "success", "")
+		middlewares.RespondWithJSON(w, http.StatusOK, respondMsg, user)
+	}
+}
 func (c *UserController) GetAllUserByPage(w http.ResponseWriter, r *http.Request) {
 
 	lang := r.URL.Query().Get("lang")
-	var req services.SearchUserInput
+	req := &models.SearchUserInput{}
 	var respondMsg string
 	// 2. 创建 JSON 解码器并解析请求体
 	decoder := json.NewDecoder(r.Body)
@@ -60,7 +75,7 @@ func (c *UserController) GetAllUserByPage(w http.ResponseWriter, r *http.Request
 func (c *UserController) GetAllUserByPage2(v *validator.Validator) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		lang := r.URL.Query().Get("lang")
-		var req services.SearchUserInput
+		req := &models.SearchUserInput{}
 		var respondMsg string
 		// 2. 创建 JSON 解码器并解析请求体
 		// decoder := json.NewDecoder(r.Body)

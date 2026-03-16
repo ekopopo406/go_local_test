@@ -3,12 +3,8 @@ package main
 import (
 	"flag"
 	"fmt"
-	"go_web_test/container"
-	"go_web_test/i18n"
 	initconfig "go_web_test/initConfig"
-	"go_web_test/routers"
 	"log"
-	"net/http"
 )
 
 func main() {
@@ -81,18 +77,22 @@ func startServer(cfg *initconfig.Config) {
 		fmt.Printf("数据库连接: %s\n", cfg.Database.DSN())
 
 		//实例化DI
-		var instanContainer = container.NewContainer(cfg)
-		if err := i18n.Init("./locales"); err != nil {
-			panic("初始化国际化失败: " + err.Error())
-		}
+		//var instanContainer, err = container.InitializeContainer(cfg)
 
-		router := routers.SetupRouter(instanContainer)
-		// 实际开发中，这里会启动HTTP服务器
-		srv := &http.Server{
-			Addr:    fmt.Sprintf(":%d", cfg.App.Port),
-			Handler: router,
-		}
-		srv.ListenAndServe()
+		// if err != nil {
+		// 	log.Fatalf("加载配置失败: %v", err)
+		// }
+
+		// if err := i18n.Init("./locales"); err != nil {
+		// 	panic("初始化国际化失败: " + err.Error())
+		// }
+		// router := routers.SetupRouter(instanContainer)
+		// // 实际开发中，这里会启动HTTP服务器
+		// srv := &http.Server{
+		// 	Addr:    fmt.Sprintf(":%d", cfg.App.Port),
+		// 	Handler: router,
+		// }
+		//srv.ListenAndServe()
 	}
 
 }

@@ -18,10 +18,6 @@ func GetDBConnectWithLogger(dbparam string, gormLogger logger.Interface) *gorm.D
 		panic("failed to connect database")
 	}
 
-	// db.AutoMigrate(&models.UserBasic{})
-	// user := &models.UserBasic{}
-	// user.Name = "EKo3"
-	// db.Create(user)
 	return db
 }
 
